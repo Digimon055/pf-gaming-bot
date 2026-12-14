@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5"
+  },
+  "description": "Bot oficial do servidor PF-Gaming no Discord: boas-vindas, moderação, diversão, níveis, sorteios, cargos automáticos e anti-spam/anti-link.",
+  "keywords": [
+    "discord",
+    "bot",
+    "pf-gaming"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "bot-pf-gaming",
+  "scripts": {
+    "deploy-commands": "node src/deploy-commands.js",
+    "start": "node src/index.js"
+  },
+  "version": "1.1.0"
+}
