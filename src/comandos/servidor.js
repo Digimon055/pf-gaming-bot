@@ -7,6 +7,9 @@ module.exports = {
     .setDescription('Mostra informações do servidor PF-Gaming'),
   async executar(interaction) {
     const servidor = interaction.guild;
+    if (!servidor) {
+      return interaction.reply({ content: '❌ Use este comando dentro do servidor.', ephemeral: true });
+    }
     const dono = await servidor.fetchOwner();
 
     const embed = new EmbedBuilder()

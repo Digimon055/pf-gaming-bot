@@ -20,7 +20,7 @@ module.exports = {
     const mensagem = interaction.options.getString('mensagem');
 
     const canal = interaction.guild.channels.cache.get(process.env.CANAL_ANUNCIOS_ID);
-    if (!canal) {
+    if (!canal?.isTextBased?.()) {
       return interaction.reply({
         content: '❌ Canal de anúncios não encontrado. Confira o CANAL_ANUNCIOS_ID no arquivo .env.',
         ephemeral: true,

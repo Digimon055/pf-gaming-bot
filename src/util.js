@@ -19,4 +19,12 @@ async function semPermissao(interaction) {
   });
 }
 
-module.exports = { ehModerador, semPermissao };
+// Quem não é administrador não pode punir membro com cargo igual/maior que o seu.
+function podePunir(interaction, membro) {
+  if (!membro) return false;
+  if (membro.id === interaction.user.id) return false;
+  if (interaction.member.permissions.has(PermissionFlagsBits.Administrator)) return true;
+  return membro.roles.highest.position < interaction.member.roles.highest.position;
+}
+
+module.exports = { ehModerador, semPermissao, podePunir };

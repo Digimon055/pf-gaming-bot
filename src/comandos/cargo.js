@@ -46,7 +46,10 @@ module.exports = {
     }
 
     // O cargo do bot precisa estar acima do cargo alvo.
-    const cargoDoBot = interaction.guild.members.me.roles.highest;
+    const cargoDoBot = interaction.guild.members.me?.roles.highest;
+    if (!cargoDoBot) {
+      return interaction.reply({ content: '❌ Não consegui verificar meu cargo neste servidor.', ephemeral: true });
+    }
     if (cargo.position >= cargoDoBot.position) {
       return interaction.reply({
         content:

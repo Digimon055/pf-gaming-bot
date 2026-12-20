@@ -29,7 +29,7 @@ module.exports = {
     }
 
     const canal = membro.guild.channels.cache.get(process.env.CANAL_BOAS_VINDAS_ID);
-    if (!canal) return;
+    if (!canal?.isTextBased?.()) return;
 
     const embed = new EmbedBuilder()
       .setTitle('👋 Bem-vindo(a) ao PF-Gaming!')

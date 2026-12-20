@@ -210,3 +210,24 @@ bot-pf-gaming/
 Para criar um comando novo, copie um arquivo de `src/comandos/`, mude o nome e a
 descrição, e rode `npm run deploy-commands` de novo. O código é todo comentado em
 português para facilitar a edição no VS Code.
+
+## Correções v1.1.1 (20/12/2026)
+
+- Sorteio: botão com ID único por sorteio (dois sorteios simultâneos não se
+  misturam), encerramento com timer próprio e trava de execução única,
+  contagem de participantes atualizada buscando a mensagem de novo e erros
+  registrados no console em vez de engolidos em silêncio.
+- Eventos (boas-vindas, XP, anti-spam/anti-link) com proteção contra erro:
+  uma falha num evento não derruba mais o bot.
+- Anti-spam: limpeza periódica do histórico em memória.
+- Níveis/XP: gravação atômica de `dados/niveis.json` e backup automático
+  se o arquivo estiver corrompido (antes o XP podia zerar em silêncio).
+- Moderação: moderador não pune mais a si mesmo nem membro com cargo
+  igual/maior que o dele; `/usuario` não quebra para quem saiu do servidor;
+  `/limpar` e `/cargo` avisam o erro em vez de falhar calados.
+- `deploy-commands` valida o `.env` antes e sai com erro de verdade.
+- `ligar-bot.bat` instala as dependências na primeira vez (`npm.cmd`).
+
+> ⚠️ Segurança: nunca envie a pasta do bot com o arquivo `.env` dentro.
+> Se o token circulou em arquivo, resete no Discord Developer Portal
+> (sua aplicação → Bot → Reset Token) e coloque o novo só no seu `.env`.

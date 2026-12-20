@@ -33,10 +33,17 @@ const pastaEventos = path.join(__dirname, 'eventos');
 // assim mensagem apagada pela moderação automática não rende XP.
 for (const arquivo of fs.readdirSync(pastaEventos).filter((f) => f.endsWith('.js')).sort()) {
   const evento = require(path.join(pastaEventos, arquivo));
+  const executarSeguro = async (...args) => {
+    try {
+      await evento.executar(client, ...args);
+    } catch (erro) {
+      console.error(`Erro no evento ${arquivo}:`, erro);
+    }
+  };
   if (evento.umaVez) {
-    client.once(evento.nome, (...args) => evento.executar(client, ...args));
+    client.once(evento.nome, executarSeguro);
   } else {
-    client.on(evento.nome, (...args) => evento.executar(client, ...args));
+    client.on(evento.nome, executarSeguro);
   }
 }
 
@@ -58,10 +65,14 @@ client.on(Events.InteractionCreate, async (interaction) => {
   } catch (erro) {
     console.error(`Erro no comando /${interaction.commandName}:`, erro);
     const resposta = { content: '❌ Ops, deu um erro ao executar esse comando.', ephemeral: true };
-    if (interaction.replied || interaction.deferred) {
-      await interaction.followUp(resposta);
-    } else {
-      await interaction.reply(resposta);
+    try {
+      if (interaction.replied || interaction.deferred) {
+        await interaction.followUp(resposta);
+      } else {
+        await interaction.reply(resposta);
+      }
+    } catch {
+      // Interação expirada: nada mais a fazer.
     }
   }
 });
@@ -71,4 +82,7 @@ if (!process.env.DISCORD_TOKEN) {
   console.error('❌ DISCORD_TOKEN não encontrado. Copie o .env.example para .env e preencha o token.');
   process.exit(1);
 }
-client.login(process.env.DISCORD_TOKEN);
+client.login(process.env.DISCORD_TOKEN).catch((erro) => {
+  console.error('❌ Não consegui conectar no Discord. Confira o token e as intents no Developer Portal.', erro.message);
+  process.exit(1);
+});

@@ -19,8 +19,20 @@ module.exports = {
     if (!ehModerador(interaction.member)) return semPermissao(interaction);
 
     const quantidade = interaction.options.getInteger('quantidade');
+    if (!interaction.channel?.bulkDelete) {
+      return interaction.reply({ content: '❌ Não consigo apagar mensagens neste canal.', ephemeral: true });
+    }
     // O "true" ignora mensagens com mais de 14 dias (limite do Discord).
-    const apagadas = await interaction.channel.bulkDelete(quantidade, true);
+    let apagadas;
+    try {
+      apagadas = await interaction.channel.bulkDelete(quantidade, true);
+    } catch (erro) {
+      console.error('Erro no comando /limpar:', erro);
+      return interaction.reply({
+        content: '❌ Não consegui apagar. Confira se o bot tem a permissão "Gerenciar mensagens" neste canal.',
+        ephemeral: true,
+      });
+    }
 
     await interaction.reply({
       content: `🧹 Apaguei **${apagadas.size}** mensagem(ns) deste canal.`,

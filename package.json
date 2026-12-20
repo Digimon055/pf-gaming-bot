@@ -16,5 +16,8 @@
     "deploy-commands": "node src/deploy-commands.js",
     "start": "node src/index.js"
   },
-  "version": "1.1.0"
+  "version": "1.1.1",
+  "engines": {
+    "node": ">=18"
+  }
 }

@@ -5,7 +5,7 @@ module.exports = {
   nome: Events.GuildMemberRemove,
   async executar(client, membro) {
     const canal = membro.guild.channels.cache.get(process.env.CANAL_BOAS_VINDAS_ID);
-    if (!canal) return;
+    if (!canal?.isTextBased?.()) return;
 
     const embed = new EmbedBuilder()
       .setTitle('👋 Até logo!')

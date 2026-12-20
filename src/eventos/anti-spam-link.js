@@ -12,6 +12,15 @@ const REGEX_LINK = /(https?:\/\/|www\.[^\s]+|discord\.gg\/|discord(?:app)?\.com\
 // Histórico recente de mensagens por usuário+canal, para detectar spam.
 // Chave: "idDoUsuario:idDoCanal" → lista de { id, horario }
 const historico = new Map();
+// Limpa históricos velhos de tempos em tempos para a memória não crescer sem parar.
+setInterval(() => {
+  const limite = Date.now() - JANELA_MS;
+  for (const [chave, lista] of historico) {
+    const recentes = lista.filter((m) => m.horario > limite);
+    if (recentes.length) historico.set(chave, recentes);
+    else historico.delete(chave);
+  }
+}, 60 * 1000).unref?.();
 const LIMITE_MENSAGENS = 5; // 5 mensagens...
 const JANELA_MS = 5 * 1000; // ...em 5 segundos = spam
 const TIMEOUT_MS = 60 * 1000; // timeout de 1 minuto

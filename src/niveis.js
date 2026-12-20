@@ -9,8 +9,17 @@ const arquivo = path.join(__dirname, '..', 'dados', 'niveis.json');
 // Lê o arquivo de níveis. Se ele ainda não existir, começa vazio.
 function carregar() {
   try {
-    return JSON.parse(fs.readFileSync(arquivo, 'utf8'));
-  } catch {
+    const dados = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+    return dados && typeof dados === 'object' ? dados : {};
+  } catch (erro) {
+    // Arquivo inexistente é normal no começo; arquivo corrompido é guardado
+    // como backup em vez de ser apagado em silêncio na próxima gravação.
+    if (erro.code !== 'ENOENT') {
+      try {
+        fs.renameSync(arquivo, `${arquivo}.corrompido-${Date.now()}`);
+        console.error('⚠️ dados/niveis.json estava corrompido e foi guardado como backup.');
+      } catch {}
+    }
     return {};
   }
 }
@@ -18,7 +27,11 @@ function carregar() {
 // Salva os níveis no arquivo, criando a pasta dados/ se precisar.
 function salvar(dados) {
   fs.mkdirSync(path.dirname(arquivo), { recursive: true });
-  fs.writeFileSync(arquivo, JSON.stringify(dados, null, 2));
+  // Grava em arquivo temporário e renomeia: se o bot cair no meio,
+  // o niveis.json antigo continua íntegro.
+  const temporario = `${arquivo}.tmp`;
+  fs.writeFileSync(temporario, JSON.stringify(dados, null, 2));
+  fs.renameSync(temporario, arquivo);
 }
 
 // Fórmula simples de nível: quanto mais XP, mais alto o nível.
@@ -45,7 +58,7 @@ function adicionarXp(usuarioId, quantidade) {
   const xpAntes = dados[usuarioId]?.xp ?? 0;
   const xpDepois = xpAntes + quantidade;
 
-  dados[usuarioId] = { xp: xpDepois };
+  dados[usuarioId] = { ...dados[usuarioId], xp: xpDepois };
   salvar(dados);
 
   const nivelAntes = nivelDoXp(xpAntes);
@@ -64,7 +77,7 @@ function ranking(limite = 10) {
   return Object.entries(dados)
     .map(([usuarioId, info]) => ({
       usuarioId,
-      xp: info.xp,
+      xp: info?.xp ?? 0,
       nivel: nivelDoXp(info.xp),
     }))
     .sort((a, b) => b.xp - a.xp)

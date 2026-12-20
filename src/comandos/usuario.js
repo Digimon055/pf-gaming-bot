@@ -9,7 +9,16 @@ module.exports = {
       opcao.setName('membro').setDescription('Membro que você quer ver (opcional)'),
     ),
   async executar(interaction) {
-    const membro = interaction.options.getMember('membro') ?? interaction.member;
+    const usuarioAlvo = interaction.options.getUser('membro') ?? interaction.user;
+    const membro =
+      interaction.options.getMember('membro') ??
+      (await interaction.guild?.members.fetch(usuarioAlvo.id).catch(() => null));
+    if (!membro) {
+      return interaction.reply({
+        content: '❌ Esse usuário não está neste servidor.',
+        ephemeral: true,
+      });
+    }
     const usuario = membro.user;
 
     const cargos = membro.roles.cache

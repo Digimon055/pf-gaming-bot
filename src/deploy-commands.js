@@ -14,6 +14,12 @@ for (const arquivo of fs.readdirSync(pastaComandos).filter((f) => f.endsWith('.j
   comandos.push(comando.data.toJSON());
 }
 
+for (const nome of ['DISCORD_TOKEN', 'CLIENT_ID', 'GUILD_ID']) {
+  if (!process.env[nome]) {
+    console.error(`❌ ${nome} não encontrado no .env. Copie o .env.example para .env e preencha.`);
+    process.exit(1);
+  }
+}
 const rest = new REST().setToken(process.env.DISCORD_TOKEN);
 
 (async () => {
@@ -26,5 +32,6 @@ const rest = new REST().setToken(process.env.DISCORD_TOKEN);
     console.log('✅ Comandos registrados! Eles já aparecem ao digitar "/" no servidor.');
   } catch (erro) {
     console.error('❌ Erro ao registrar os comandos:', erro);
+    process.exitCode = 1;
   }
 })();

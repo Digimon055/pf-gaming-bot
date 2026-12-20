@@ -1,6 +1,6 @@
 // /banir — bane um membro do servidor (só moderação).
 const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
-const { ehModerador, semPermissao } = require('../util');
+const { ehModerador, semPermissao, podePunir } = require('../util');
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -21,6 +21,12 @@ module.exports = {
 
     if (!membro) {
       return interaction.reply({ content: '❌ Esse usuário não está no servidor.', ephemeral: true });
+    }
+    if (!podePunir(interaction, membro)) {
+      return interaction.reply({
+        content: '❌ Você não pode banir esse membro (você mesmo ou cargo igual/maior que o seu).',
+        ephemeral: true,
+      });
     }
     if (!membro.bannable) {
       return interaction.reply({
