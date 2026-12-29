@@ -18,6 +18,7 @@ e um sistema de níveis (XP) para quem conversa no servidor.
 | `/expulsar` | Expulsa um membro | Moderação |
 | `/banir` | Bane um membro | Moderação |
 | `/anunciar` | Posta um anúncio no #📢anuncios | Moderação |
+| `/testar-boas-vindas` | Simula sua chegada e posta o anúncio de boas-vindas marcado como teste, sem dar cargo | Administradores |
 | `/sorteio` | Cria um sorteio com botão 🎉 Participar | Moderação |
 | `/cargo` | Dá ou remove um cargo de um membro | Moderação |
 | `/dado` | Rola um dado | Todo mundo |

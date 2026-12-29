@@ -16,7 +16,7 @@ module.exports = {
         },
         {
           name: '🛡️ Moderação (só moderadores)',
-          value: '`/limpar` — apaga mensagens do canal\n`/timeout` — silencia um membro por um tempo\n`/expulsar` — expulsa um membro\n`/banir` — bane um membro\n`/anunciar` — posta um anúncio no canal de anúncios\n`/sorteio` — cria um sorteio com botão para participar\n`/cargo` — dá ou remove um cargo de um membro',
+          value: '`/limpar` — apaga mensagens do canal\n`/timeout` — silencia um membro por um tempo\n`/expulsar` — expulsa um membro\n`/banir` — bane um membro\n`/anunciar` — posta um anúncio no canal de anúncios\n`/testar-boas-vindas` — testa o anúncio de boas-vindas (só administradores)\n`/sorteio` — cria um sorteio com botão para participar\n`/cargo` — dá ou remove um cargo de um membro',
         },
         {
           name: '🎲 Diversão',
